@@ -1,0 +1,1245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Momkidcare — Interactive Mobile Prototype</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#142850',
+        'brand-blue': '#255BA8',
+        'brand-blue-soft': '#EEF4FC',
+        'brand-slate-soft': '#F3F5F9',
+        'brand-coral': '#E05A47',
+        'brand-coral-soft': '#FFF1EE',
+        'light-primary': '#142850',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#142850',
+        'light-on-primary-container': '#D9E2FF',
+        'light-secondary': '#255BA8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF4FC',
+        'light-on-secondary-container': '#142850',
+        'light-tertiary': '#C43E2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF1EE',
+        'light-on-tertiary-container': '#7A1C10',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#141821',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F7F4',
+        'light-surface-container': '#F2F0EC',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E2E0DB',
+        'light-on-surface': '#141821',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E2E4E9',
+        'dark-primary': '#B4C6F7',
+        'dark-on-primary': '#1C2F57',
+        'dark-primary-container': '#142850',
+        'dark-on-primary-container': '#D9E2FF',
+        'dark-secondary': '#93B8F5',
+        'dark-on-secondary': '#0F294D',
+        'dark-secondary-container': '#1B3D70',
+        'dark-on-secondary-container': '#EEF4FC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-on-surface': '#E5E2DD',
+        'dark-on-surface-variant': '#C5C6D0',
+        'dark-outline': '#8F9099',
+        'dark-outline-variant': '#44464E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['21px', { lineHeight: '27px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '23px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Navy Masthead with Exact Original White Momkidcare Logo & Global Search -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-md bg-brand-navy text-light-on-primary flex flex-col gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="#top" id="logo-home-link" class="inline-flex items-center shrink-0 min-h-[44px]" aria-label="Momkidcare home">
+          <img src="data:image/png;base64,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" alt="Momkidcare — dedicated to her" class="h-8 w-auto object-contain">
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-signin" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded border border-light-on-primary/35 bg-brand-navy text-light-on-primary hover:bg-brand-blue transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+          </button>
+          <button id="btn-menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-11 h-11 rounded text-light-on-primary hover:bg-brand-blue transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Global Search with Live Results -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="global-search" type="search" placeholder="Search services, concerns, or experts" aria-label="Search Momkidcare" autocomplete="off" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-transparent text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-blue focus:ring-0">
+        <!-- Global Search Dropdown -->
+        <div id="global-search-results" hidden class="absolute left-0 right-0 top-full mt-1 rounded bg-light-background text-light-on-surface border border-light-outline-variant shadow-md max-h-72 overflow-y-auto z-40 divide-y divide-light-outline-variant"></div>
+      </div>
+    </header>
+
+    <!-- Slide-down Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" hidden aria-label="Main navigation" class="px-page-margin py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-xs z-20">
+      <div class="flex items-center justify-between pb-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Menu</span>
+        <button id="close-menu" type="button" aria-label="Close menu" class="min-h-[44px] px-gutter-sm inline-flex items-center gap-1 text-label-sm font-label text-brand-navy">
+          <span>Close</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <button type="button" data-nav-action="concern" class="min-h-[44px] text-left px-gutter-sm rounded hover:bg-light-background text-title-md font-title text-brand-navy">Find the right care</button>
+      <button type="button" data-nav-action="service" class="min-h-[44px] text-left px-gutter-sm rounded hover:bg-light-background text-title-md font-title text-brand-navy">Browse all services</button>
+      <a href="#existing-solution-heading" id="nav-concerns-link" class="min-h-[44px] flex items-center px-gutter-sm rounded hover:bg-light-background text-title-md font-title text-brand-navy">Health concern categories</a>
+      <button type="button" data-nav-action="advisor" class="min-h-[44px] text-left px-gutter-sm rounded hover:bg-light-background text-title-md font-title text-brand-blue">Talk to our Advisor</button>
+    </nav>
+
+    <!-- Inline Sign-In Modal (No Dead Ends) -->
+    <div id="signin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="signin-title" class="fixed inset-0 z-50 bg-brand-navy/50 flex items-end sm:items-center justify-center p-gutter-md">
+      <div class="w-full max-w-[350px] bg-light-background rounded-lg p-gutter-lg flex flex-col gap-gutter-md border border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="signin-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-navy">Sign in to Momkidcare</h2>
+          <button id="close-signin" type="button" aria-label="Close sign in" class="w-11 h-11 inline-flex items-center justify-center rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Enter your mobile number to view your care plans and scheduled sessions.</p>
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="signin-phone" data-design-text-token="label-sm" class="font-label text-label-sm text-brand-navy">Mobile number</label>
+          <input id="signin-phone" type="tel" placeholder="+91 98765 43210" class="w-full min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-background focus:border-brand-blue focus:ring-0">
+        </div>
+        <button id="signin-submit" type="button" class="w-full min-h-[48px] rounded bg-brand-navy text-light-on-primary font-label text-label-lg hover:bg-brand-blue transition-colors">Continue</button>
+        <p id="signin-feedback" hidden data-design-text-token="body-md" class="font-body text-body-md text-brand-blue bg-brand-blue-soft p-gutter-sm rounded-sm">Demo prototype: OTP sign-in is available on the live Momkidcare platform.</p>
+      </div>
+    </div>
+
+    <!-- Editorial Hero (Crisp, Naturally Lit Photography, No Artificial Gradients) -->
+    <section id="top" class="px-page-margin pt-gutter-md pb-gutter-lg bg-light-background flex flex-col gap-gutter-md">
+      <div class="w-full h-[200px] rounded-lg overflow-hidden bg-light-surface-container-low">
+        <img src="images/image_1.png" alt="Warm Indian mother sitting by a sunlit window at home" class="w-full h-full object-cover object-[50%_22%]">
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-brand-navy text-balance">Expert care for every stage of motherhood.</h1>
+
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Find qualified healthcare professionals for your unique needs.</p>
+      </div>
+
+      <!-- Progressive Disclosure Hero CTAs -->
+      <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <button id="cta-find-care" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-expanded="false" aria-controls="discovery-section" class="min-h-[48px] inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded bg-brand-navy text-light-on-primary hover:bg-brand-blue transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Find the right care</span>
+        </button>
+
+        <button id="cta-browse-services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-expanded="false" aria-controls="discovery-section" class="min-h-[48px] inline-flex items-center justify-center px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-background text-brand-navy hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Browse services</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EXPANDABLE SERVICE DISCOVERY SECTION (Collapsed by Default)
+         Contains:
+           1. Guided Discovery (By concern / By service tabs)
+           2. Recommendations View (matching services for selected concerns)
+           3. Service Detail View (individual service information)
+    ====================================================================== -->
+    <section id="discovery-section" hidden aria-labelledby="discovery-heading" class="px-page-margin pt-gutter-md pb-gutter-xl bg-light-background border-t border-light-outline-variant flex flex-col gap-gutter-md">
+
+      <!-- VIEW A: Tabs + Life Stage / Concern Selection + By Service List -->
+      <div id="view-discovery" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="discovery-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-navy">
+            How can we help you?
+          </h2>
+          <button id="collapse-discovery" type="button" aria-label="Collapse care discovery" class="min-h-[44px] px-gutter-sm rounded-sm inline-flex items-center gap-1 text-label-sm font-label text-light-on-surface-variant hover:text-brand-navy hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span>Close</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Two Discovery Path Tabs -->
+        <div role="tablist" aria-label="Discovery method" class="grid grid-cols-2 gap-gutter-xs p-1 rounded bg-light-surface-container-low">
+          <button id="tab-concern" type="button" role="tab" aria-selected="true" class="min-h-[44px] py-gutter-sm px-gutter-md rounded-sm bg-brand-navy text-light-on-primary text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">By concern</span>
+          </button>
+          <button id="tab-service" type="button" role="tab" aria-selected="false" class="min-h-[44px] py-gutter-sm px-gutter-md rounded-sm text-light-on-surface-variant hover:text-brand-navy text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">By service</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: By Concern (Life Stages + Dynamic Concern Selection) -->
+        <div id="panel-concern" class="flex flex-col gap-gutter-md pt-gutter-xs">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Select your life stage to discover relevant health concerns.
+          </p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Select your life stage">
+            <button type="button" role="radio" aria-checked="false" data-stage="Adolescent" class="stage-btn min-h-[88px] text-left p-gutter-md rounded bg-light-surface-container-low border border-transparent hover:border-brand-blue/40 transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <svg class="stage-icon w-6 h-6 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20V10"></path>
+                <path d="M12 13C12 9 15 6 19 6C19 10 16 13 12 13Z"></path>
+                <path d="M12 16C12 12.5 9 10 5 10C5 13.5 8 16 12 16Z"></path>
+              </svg>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">Adolescent</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cycle &amp; nutrition</span>
+              </div>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-stage="Just married" class="stage-btn min-h-[88px] text-left p-gutter-md rounded bg-light-surface-container-low border border-transparent hover:border-brand-blue/40 transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <svg class="stage-icon w-6 h-6 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9.5" cy="12" r="4.5"></circle>
+                <circle cx="14.5" cy="12" r="4.5"></circle>
+              </svg>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">Just married</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Family planning</span>
+              </div>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-stage="Trying to conceive" class="stage-btn min-h-[88px] text-left p-gutter-md rounded bg-light-surface-container-low border border-transparent hover:border-brand-blue/40 transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <svg class="stage-icon w-6 h-6 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19C12 19 6 15.2 6 9.8C6 7.5 7.8 6 9.8 6C11 6 11.7 6.7 12 7.4C12.3 6.7 13 6 14.2 6C16.2 6 18 7.5 18 9.8C18 15.2 12 19 12 19Z"></path>
+                <path d="M12 11V15"></path>
+              </svg>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">Trying to conceive</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Fertility &amp; PCOS</span>
+              </div>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-stage="Pregnant" class="stage-btn min-h-[88px] text-left p-gutter-md rounded bg-light-surface-container-low border border-transparent hover:border-brand-blue/40 transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <svg class="stage-icon w-6 h-6 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="5.5" r="2"></circle>
+                <path d="M10 10C8.5 11.5 8 13.8 9 16C9.8 17.8 11.8 19 14 18.5C15.8 18 17 16.3 17 14.2C17 11.8 15 10 12.5 10H10Z"></path>
+              </svg>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">Pregnant</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Prenatal &amp; birth</span>
+              </div>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-stage="New mother" class="stage-btn min-h-[88px] text-left p-gutter-md rounded bg-light-surface-container-low border border-transparent hover:border-brand-blue/40 transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <svg class="stage-icon w-6 h-6 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="6.5" r="2"></circle>
+                <circle cx="15.5" cy="9.5" r="1.5"></circle>
+                <path d="M6.5 18C6.5 14.5 8.5 12 11 12C12.8 12 14 13.2 14.5 14.5C15.2 13.8 16.2 13.5 17.2 14C18.3 14.5 19 15.8 19 17.5V18"></path>
+              </svg>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">New mother</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Postnatal &amp; baby</span>
+              </div>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-stage="Beyond 45" class="stage-btn min-h-[88px] text-left p-gutter-md rounded bg-light-surface-container-low border border-transparent hover:border-brand-blue/40 transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+              <svg class="stage-icon w-6 h-6 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 16H20"></path>
+                <path d="M7.5 16A4.5 4.5 0 0 1 16.5 16"></path>
+                <path d="M12 7V9"></path>
+                <path d="M6.5 9.5L8 11"></path>
+                <path d="M17.5 9.5L16 11"></path>
+              </svg>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">Beyond 45</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Menopause care</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Dynamic Concern Selection Panel (Appears after Life Stage is selected) -->
+          <div id="concern-selection-box" hidden class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-brand-navy">
+                What do you need help with?
+              </h3>
+              <span id="concern-limit-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">Choose up to 3</span>
+            </div>
+
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="concern-search" type="search" placeholder="Search concerns..." aria-label="Search health concerns" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-light-background border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-blue focus:ring-0">
+            </div>
+
+            <div id="concern-grid" class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Health concerns"></div>
+
+            <!-- Empty state for concern search -->
+            <div id="concern-empty" hidden class="py-gutter-md text-center flex flex-col items-center gap-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No concerns match your search.</p>
+              <button id="clear-concern-search" type="button" class="min-h-[44px] px-gutter-md rounded-sm border border-light-outline-variant bg-light-background text-label-lg font-label text-brand-navy">Clear search</button>
+            </div>
+
+            <!-- Primary CTA (Disabled until >= 1 concern selected) -->
+            <div class="pt-gutter-xs flex flex-col gap-gutter-xs">
+              <button id="see-services-cta" type="button" disabled class="w-full min-h-[48px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-brand-navy text-light-on-primary hover:bg-brand-blue transition-colors duration-state-change ease-state-change disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+                <span id="see-services-label" data-design-text-token="label-lg" class="font-label text-label-lg">Select at least 1 concern</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: By Service (Direct Searchable Service List) -->
+        <div id="panel-service" hidden class="flex flex-col gap-gutter-md pt-gutter-xs">
+          <div class="relative">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="service-search" type="search" placeholder="Search services (e.g. Pregnancy Yoga, Lactation)" aria-label="Search healthcare services" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-background focus:border-brand-blue focus:ring-0">
+          </div>
+
+          <div id="service-list" class="flex flex-col divide-y divide-light-outline-variant"></div>
+
+          <!-- Empty state for service search -->
+          <div id="service-empty" hidden class="py-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No services match your search.</p>
+            <button id="clear-service-search" type="button" class="min-h-[44px] px-gutter-md rounded-sm border border-light-outline-variant bg-light-background text-label-lg font-label text-brand-navy">Clear search</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW B: Matching Healthcare Service Recommendations -->
+      <div id="view-recommendations" hidden class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button id="back-to-concerns" type="button" class="min-h-[44px] px-gutter-sm -ml-2 rounded-sm inline-flex items-center gap-1 text-label-lg font-label text-brand-navy hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </button>
+          <button id="collapse-from-recs" type="button" aria-label="Collapse care discovery" class="min-h-[44px] px-gutter-sm rounded-sm inline-flex items-center gap-1 text-label-sm font-label text-light-on-surface-variant hover:text-brand-navy hover:bg-light-surface-container-low transition-colors">
+            <span>Close</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-navy">
+          Recommended for you
+        </h2>
+
+        <!-- Selected Stage & Concerns Summary -->
+        <div class="p-gutter-md rounded bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span id="recs-stage-label" data-design-text-token="label-sm" class="font-label text-label-sm text-brand-blue"></span>
+            <span id="recs-concerns-label" data-design-text-token="body-md" class="font-body text-body-md text-brand-navy"></span>
+          </div>
+          <button id="edit-concerns-btn" type="button" class="min-h-[44px] px-gutter-sm inline-flex items-center text-label-lg font-label text-brand-blue hover:underline shrink-0">
+            Edit
+          </button>
+        </div>
+
+        <!-- Matching Service Cards -->
+        <div id="recommendations-list" class="flex flex-col gap-gutter-md"></div>
+
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+          Demonstration prototype: verified program pricing is shared during consultation on momkidcare.com.
+        </p>
+      </div>
+
+      <!-- VIEW C: Individual Service Information Screen -->
+      <div id="view-service-detail" hidden class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button id="back-from-detail" type="button" class="min-h-[44px] px-gutter-sm -ml-2 rounded-sm inline-flex items-center gap-1 text-label-lg font-label text-brand-navy hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span id="back-from-detail-label">Back</span>
+          </button>
+          <button id="collapse-from-detail" type="button" aria-label="Collapse care discovery" class="min-h-[44px] px-gutter-sm rounded-sm inline-flex items-center gap-1 text-label-sm font-label text-light-on-surface-variant hover:text-brand-navy hover:bg-light-surface-container-low transition-colors">
+            <span>Close</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="detail-category" data-design-text-token="label-sm" class="font-label text-label-sm text-brand-blue"></span>
+          <h2 id="detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-navy"></h2>
+          <p id="detail-summary" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant"></p>
+        </div>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">What to expect</h3>
+          <ul id="detail-highlights" class="flex flex-col gap-gutter-xs text-body-md font-body text-light-on-surface"></ul>
+        </div>
+
+        <div class="p-gutter-md rounded border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Consultation &amp; pricing</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-brand-navy">Shared upon inquiry (no hidden fees)</span>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-brand-blue shrink-0" aria-hidden="true">verified_user</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <button id="detail-book-cta" type="button" class="w-full min-h-[48px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-brand-navy text-light-on-primary hover:bg-brand-blue transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Request a consultation</span>
+          </button>
+          <div id="detail-booking-confirm" hidden class="p-gutter-md rounded bg-brand-blue-soft border border-brand-blue text-body-md font-body text-brand-navy">
+            Demo request noted. On the live Momkidcare site, a care coordinator confirms your preferred slot and program pricing.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Existing Website Section: "Care for every stage of life." (Compact Expandable Categories) -->
+    <section aria-labelledby="existing-solution-heading" class="px-page-margin pt-gutter-xl pb-section bg-light-background border-t border-light-outline-variant flex flex-col gap-4">
+      <div class="flex flex-col gap-1.5">
+        <h2 id="existing-solution-heading" class="font-headline text-headline-lg font-semibold text-brand-navy">
+          Care for every stage of life.
+        </h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant">
+          Explore healthcare concerns and find the right expert support.
+        </p>
+      </div>
+
+      <!-- Four Compact Expandable Categories (All Collapsed by Default, Single-Open Accordion) -->
+      <div id="life-stage-accordion" class="flex flex-col gap-3">
+
+        <!-- 1. Trying to Conceive Concerns -->
+        <div class="category-accordion-item rounded bg-brand-blue-soft overflow-hidden">
+          <button type="button" aria-expanded="false" aria-controls="cat-panel-conceive" class="category-trigger w-full p-gutter-md flex items-center justify-between gap-3 text-left min-h-[76px]">
+            <span class="font-title text-[16px] font-semibold text-brand-navy">Trying to Conceive Concerns</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <img src="images/image_2.png" alt class="w-16 h-12 rounded-sm object-cover object-top">
+              <span class="category-chevron material-symbols-outlined text-[20px] text-brand-navy transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </div>
+          </button>
+          <div id="cat-panel-conceive" hidden class="category-panel px-gutter-md pb-3">
+            <div class="border-t border-brand-navy/10 divide-y divide-brand-navy/10">
+              <button type="button" data-cat-stage="Trying to conceive" data-cat-concern="PCOS / PCOD" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Lifestyle Issues</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="Trying to conceive" data-cat-concern="PCOS / PCOD" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>PCOS</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="Trying to conceive" data-cat-concern="Overweight / lifestyle" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Overweight</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Prenatal Care Concerns -->
+        <div class="category-accordion-item rounded bg-brand-slate-soft overflow-hidden">
+          <button type="button" aria-expanded="false" aria-controls="cat-panel-prenatal" class="category-trigger w-full p-gutter-md flex items-center justify-between gap-3 text-left min-h-[76px]">
+            <span class="font-title text-[16px] font-semibold text-brand-navy">Prenatal Care Concerns</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <img src="images/image_3.png" alt class="w-16 h-12 rounded-sm object-cover object-top">
+              <span class="category-chevron material-symbols-outlined text-[20px] text-brand-navy transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </div>
+          </button>
+          <div id="cat-panel-prenatal" hidden class="category-panel px-gutter-md pb-3">
+            <div class="border-t border-brand-navy/10 divide-y divide-brand-navy/10">
+              <button type="button" data-cat-stage="Pregnant" data-cat-concern="Weight management" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Prenatal Weight Issue</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="Pregnant" data-cat-concern="Fit pregnancy" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Fit Pregnancy</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="Pregnant" data-cat-concern="Gestational diabetes" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Gestational Diabetes</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="Pregnant" data-cat-concern="Childbirth preparation" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Birthing Preparation</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="Pregnant" data-cat-concern="Anxiety or stress" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Pregnancy Loss</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="Pregnant" data-cat-concern="Garbh Sanskar" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>9-Months Care Program</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Post Pregnancy Care Concerns -->
+        <div class="category-accordion-item rounded bg-brand-coral-soft overflow-hidden">
+          <button type="button" aria-expanded="false" aria-controls="cat-panel-postnatal" class="category-trigger w-full p-gutter-md flex items-center justify-between gap-3 text-left min-h-[76px]">
+            <span class="font-title text-[16px] font-semibold text-brand-navy">Post Pregnancy Care Concerns</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <img src="images/image_4.png" alt class="w-16 h-12 rounded-sm object-cover object-top">
+              <span class="category-chevron material-symbols-outlined text-[20px] text-brand-navy transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </div>
+          </button>
+          <div id="cat-panel-postnatal" hidden class="category-panel px-gutter-md pb-3">
+            <div class="border-t border-brand-navy/10 divide-y divide-brand-navy/10">
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Breastfeeding issues" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Breastfeeding issues</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Postnatal recovery" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Post Natal Recovery</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Postnatal weight loss" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Post Natal Weight loss</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Postpartum fatigue" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Postpartum Depression</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Back ache / disc issues" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Back Ache / Disc issues</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Childcare Health Concerns -->
+        <div class="category-accordion-item rounded bg-light-surface-container-low overflow-hidden">
+          <button type="button" aria-expanded="false" aria-controls="cat-panel-childcare" class="category-trigger w-full p-gutter-md flex items-center justify-between gap-3 text-left min-h-[76px]">
+            <span class="font-title text-[16px] font-semibold text-brand-navy">Childcare Health Concerns</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <img src="images/image_5.png" alt class="w-16 h-12 rounded-sm object-cover object-top">
+              <span class="category-chevron material-symbols-outlined text-[20px] text-brand-navy transition-transform duration-200" aria-hidden="true">expand_more</span>
+            </div>
+          </button>
+          <div id="cat-panel-childcare" hidden class="category-panel px-gutter-md pb-3">
+            <div class="border-t border-brand-navy/10 divide-y divide-brand-navy/10">
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Child nutrition" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Nutritional Issues</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Developmental milestones" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Developmental Issues</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Developmental milestones" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Learning Difficulties</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Developmental milestones" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Behavioural issues</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-cat-stage="New mother" data-cat-concern="Developmental milestones" class="w-full min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-left text-body-md font-body text-brand-navy hover:text-brand-blue transition-colors">
+                <span>Speech Issues</span>
+                <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Single Advisor Control -->
+      <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+        <button id="advisor-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-background text-brand-navy hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+          <span class="material-symbols-outlined text-title-md text-brand-blue" aria-hidden="true">chat_bubble_outline</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Talk to our Advisor on WhatsApp</span>
+        </button>
+        <div id="advisor-feedback" hidden class="p-gutter-md rounded bg-brand-blue-soft text-body-md font-body text-brand-navy text-center">
+          Demo prototype: Connects directly to a Momkidcare Care Advisor on WhatsApp.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      // =====================================================================
+      // 1. REAL MOMKIDCARE SERVICES & LIFE-STAGE CONCERN CATALOG (DEMO DATA)
+      // =====================================================================
+      const SERVICES = [
+        {
+          id: 'pregnancy-yoga',
+          name: 'Pregnancy Yoga',
+          category: 'Prenatal Care',
+          icon: 'self_improvement',
+          shortDesc: 'Individualized prenatal yoga by qualified trainers',
+          detailDesc: 'Individualized prenatal yoga sessions guided by qualified trainers to support stamina, breathing, and safe movement across trimesters.',
+          highlights: ['One-on-one or small-group online sessions', 'Trimester-appropriate posture and breathing guidance', 'Coordinates with your obstetrician guidance'],
+          concerns: ['Fit pregnancy', 'Labour pain', 'Anxiety or stress', 'Weight management']
+        },
+        {
+          id: 'pregnancy-diet',
+          name: 'Pregnancy Diet',
+          category: 'Prenatal Nutrition',
+          icon: 'nutrition',
+          shortDesc: 'Diet plans by qualified and experienced dieticians',
+          detailDesc: 'Personalized prenatal nutrition plans prepared by qualified dieticians to support healthy maternal weight, blood sugar balance, and fetal growth.',
+          highlights: ['Tailored Indian meal plans for your trimester', 'Support for gestational diabetes and thyroid balance', 'Regular check-ins and plan adjustments'],
+          concerns: ['Gestational diabetes', 'Thyroid issues', 'Weight management', 'High blood pressure', 'Fit pregnancy']
+        },
+        {
+          id: 'garbh-sanskar',
+          name: 'Garbh Sanskar',
+          category: 'Prenatal Mindfulness',
+          icon: 'spa',
+          shortDesc: 'Guided support for healthy and high-risk pregnancy',
+          detailDesc: 'Guided mindfulness, relaxation, and daily lifestyle routines designed to support both healthy and high-risk pregnancies.',
+          highlights: ['Guided meditation and stress reduction', 'Gentle daily routine and bonding practices', 'Supportive sessions from home'],
+          concerns: ['Garbh Sanskar', 'Anxiety or stress', 'Fit pregnancy', 'IVF/IUI pregnancy', 'Low-lying placenta']
+        },
+        {
+          id: 'childbirth-education',
+          name: 'Childbirth Education',
+          category: 'Birth Preparation',
+          icon: 'pregnant_woman',
+          shortDesc: 'Lamaze and CAPPA certified birthing companion',
+          detailDesc: 'Structured birth preparation with Lamaze and CAPPA certified educators covering labour stages, comfort measures, and partner support.',
+          highlights: ['Evidence-based labour and delivery preparation', 'Breathing and pain-management techniques', 'Partner-inclusive sessions'],
+          concerns: ['Childbirth preparation', 'Labour pain', 'Anxiety or stress']
+        },
+        {
+          id: 'lactation',
+          name: 'Lactation Consultation',
+          category: 'Postnatal Support',
+          icon: 'child_care',
+          shortDesc: 'Breastfeeding support from the comfort of home',
+          detailDesc: 'Dedicated one-on-one breastfeeding and latch support from qualified lactation consultants in the comfort of your home.',
+          highlights: ['Latch, supply, and comfort troubleshooting', 'Pumping and return-to-work guidance', 'Online or home-visit consultation options'],
+          concerns: ['Breastfeeding issues', 'Newborn feeding', 'Postnatal recovery']
+        },
+        {
+          id: 'physiotherapy',
+          name: 'Pregnancy & Postnatal Physiotherapy',
+          category: 'Physical Recovery',
+          icon: 'accessibility_new',
+          shortDesc: 'Pelvic pain, posture, and postpartum recovery',
+          detailDesc: 'Targeted physiotherapy for pregnancy-related pelvic or back pain and safe postpartum core and pelvic floor recovery.',
+          highlights: ['Pelvic floor and diastasis recti assessment', 'Back, neck, and joint pain relief', 'Safe return-to-movement plan'],
+          concerns: ['Pelvic or back pain', 'Back ache / disc issues', 'Postnatal recovery', 'Postnatal weight loss']
+        },
+        {
+          id: 'fertility',
+          name: 'Fertility Yoga & Diet',
+          category: 'Preconception Care',
+          icon: 'favorite_border',
+          shortDesc: 'Nutritional and yoga guidance for conception',
+          detailDesc: 'Holistic yoga and nutritional guidance tailored for women managing PCOS, cycle irregularity, or preparing for conception.',
+          highlights: ['Cycle-synced yoga and stress management', 'PCOS and hormonal nutrition support', 'Preconception wellness routines'],
+          concerns: ['PCOS / PCOD', 'Irregular periods', 'Preconception nutrition', 'Overweight / lifestyle', 'IVF/IUI preparation', 'Cycle & nutrition']
+        },
+        {
+          id: 'child-care',
+          name: 'Child Psychology & Nutrition',
+          category: 'Childcare Health',
+          icon: 'family_restroom',
+          shortDesc: 'Developmental, behavioral, and feeding support',
+          detailDesc: 'Specialist guidance for child nutrition, developmental milestones, speech, and behavioral wellbeing.',
+          highlights: ['Age-appropriate pediatric nutrition plans', 'Developmental and behavioral consultations', 'Parent coaching and practical routines'],
+          concerns: ['Child nutrition', 'Developmental milestones', 'Speech or learning', 'Behavioral support']
+        },
+        {
+          id: 'japa-nanny',
+          name: 'Japa & Nanny Services',
+          category: 'Newborn & Mother Care',
+          icon: 'crib',
+          shortDesc: 'Newborn care and mother-baby massage support',
+          detailDesc: 'Trained postnatal caregivers providing newborn care routines, hygiene support, and traditional mother-baby massage.',
+          highlights: ['Newborn bathing, swaddling, and sleep routines', 'Postnatal mother care and rest support', 'Flexible duration options'],
+          concerns: ['Newborn care support', 'Postnatal recovery', 'Postpartum fatigue']
+        }
+      ];
+
+      const STAGE_CONCERNS = {
+        'Adolescent': ['Cycle & nutrition', 'Irregular periods', 'PCOS / PCOD', 'Weight management', 'Anxiety or stress'],
+        'Just married': ['Preconception nutrition', 'Cycle & nutrition', 'PCOS / PCOD', 'Overweight / lifestyle', 'Anxiety or stress'],
+        'Trying to conceive': ['PCOS / PCOD', 'Overweight / lifestyle', 'Irregular periods', 'Preconception nutrition', 'IVF/IUI preparation', 'Anxiety or stress'],
+        'Pregnant': ['Fit pregnancy', 'Gestational diabetes', 'High blood pressure', 'Thyroid issues', 'Anxiety or stress', 'Labour pain', 'Childbirth preparation', 'Garbh Sanskar', 'Weight management', 'Low-lying placenta', 'IVF/IUI pregnancy', 'Pelvic or back pain'],
+        'New mother': ['Breastfeeding issues', 'Postnatal recovery', 'Back ache / disc issues', 'Postnatal weight loss', 'Newborn care support', 'Newborn feeding', 'Child nutrition', 'Developmental milestones', 'Postpartum fatigue'],
+        'Beyond 45': ['Weight management', 'Pelvic or back pain', 'Anxiety or stress', 'Thyroid issues', 'Cycle & nutrition']
+      };
+
+      // =====================================================================
+      // 2. APPLICATION STATE (Preserved Across Navigation)
+      // =====================================================================
+      const state = {
+        isOpen: false,
+        activeTab: 'concern', // 'concern' | 'service'
+        selectedStage: null,
+        selectedConcerns: [],
+        concernSearch: '',
+        serviceSearch: '',
+        currentView: 'discovery', // 'discovery' | 'recommendations' | 'detail'
+        previousView: 'discovery',
+        activeServiceId: null
+      };
+
+      // =====================================================================
+      // 3. DOM REFERENCES
+      // =====================================================================
+      const discoverySection = document.getElementById('discovery-section');
+      const ctaFindCare = document.getElementById('cta-find-care');
+      const ctaBrowseServices = document.getElementById('cta-browse-services');
+      const collapseBtns = [document.getElementById('collapse-discovery'), document.getElementById('collapse-from-recs'), document.getElementById('collapse-from-detail')];
+
+      const viewDiscovery = document.getElementById('view-discovery');
+      const viewRecommendations = document.getElementById('view-recommendations');
+      const viewServiceDetail = document.getElementById('view-service-detail');
+
+      const tabConcern = document.getElementById('tab-concern');
+      const tabService = document.getElementById('tab-service');
+      const panelConcern = document.getElementById('panel-concern');
+      const panelService = document.getElementById('panel-service');
+
+      const stageBtns = document.querySelectorAll('.stage-btn');
+      const concernSelectionBox = document.getElementById('concern-selection-box');
+      const concernSearchInput = document.getElementById('concern-search');
+      const concernGrid = document.getElementById('concern-grid');
+      const concernEmpty = document.getElementById('concern-empty');
+      const clearConcernSearchBtn = document.getElementById('clear-concern-search');
+      const concernLimitLabel = document.getElementById('concern-limit-label');
+      const seeServicesCta = document.getElementById('see-services-cta');
+      const seeServicesLabel = document.getElementById('see-services-label');
+
+      const serviceSearchInput = document.getElementById('service-search');
+      const serviceListEl = document.getElementById('service-list');
+      const serviceEmpty = document.getElementById('service-empty');
+      const clearServiceSearchBtn = document.getElementById('clear-service-search');
+
+      const recsStageLabel = document.getElementById('recs-stage-label');
+      const recsConcernsLabel = document.getElementById('recs-concerns-label');
+      const recsListEl = document.getElementById('recommendations-list');
+      const backToConcernsBtn = document.getElementById('back-to-concerns');
+      const editConcernsBtn = document.getElementById('edit-concerns-btn');
+
+      const backFromDetailBtn = document.getElementById('back-from-detail');
+      const backFromDetailLabel = document.getElementById('back-from-detail-label');
+      const detailCategory = document.getElementById('detail-category');
+      const detailTitle = document.getElementById('detail-title');
+      const detailSummary = document.getElementById('detail-summary');
+      const detailHighlights = document.getElementById('detail-highlights');
+      const detailBookCta = document.getElementById('detail-book-cta');
+      const detailBookingConfirm = document.getElementById('detail-booking-confirm');
+
+      const globalSearch = document.getElementById('global-search');
+      const globalSearchResults = document.getElementById('global-search-results');
+
+      const btnMenu = document.getElementById('btn-menu');
+      const closeMenu = document.getElementById('close-menu');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+      const btnSignin = document.getElementById('btn-signin');
+      const signinModal = document.getElementById('signin-modal');
+      const closeSignin = document.getElementById('close-signin');
+      const signinSubmit = document.getElementById('signin-submit');
+      const signinFeedback = document.getElementById('signin-feedback');
+
+      const advisorBtn = document.getElementById('advisor-btn');
+      const advisorFeedback = document.getElementById('advisor-feedback');
+
+      // =====================================================================
+      // 4. RENDERING FUNCTIONS
+      // =====================================================================
+      function setView(viewName) {
+        state.currentView = viewName;
+        viewDiscovery.hidden = viewName !== 'discovery';
+        viewRecommendations.hidden = viewName !== 'recommendations';
+        viewServiceDetail.hidden = viewName !== 'detail';
+      }
+
+      function setTab(mode) {
+        state.activeTab = mode;
+        const isConcern = mode === 'concern';
+        tabConcern.setAttribute('aria-selected', String(isConcern));
+        tabService.setAttribute('aria-selected', String(!isConcern));
+
+        tabConcern.classList.toggle('bg-brand-navy', isConcern);
+        tabConcern.classList.toggle('text-light-on-primary', isConcern);
+        tabConcern.classList.toggle('text-light-on-surface-variant', !isConcern);
+
+        tabService.classList.toggle('bg-brand-navy', !isConcern);
+        tabService.classList.toggle('text-light-on-primary', !isConcern);
+        tabService.classList.toggle('text-light-on-surface-variant', isConcern);
+
+        panelConcern.hidden = !isConcern;
+        panelService.hidden = isConcern;
+      }
+
+      function openDiscovery(mode, scrollTarget) {
+        state.isOpen = true;
+        discoverySection.hidden = false;
+        ctaFindCare.setAttribute('aria-expanded', 'true');
+        ctaBrowseServices.setAttribute('aria-expanded', 'true');
+        setView('discovery');
+        if (mode) setTab(mode);
+        const target = scrollTarget || discoverySection;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function closeDiscovery() {
+        state.isOpen = false;
+        discoverySection.hidden = true;
+        ctaFindCare.setAttribute('aria-expanded', 'false');
+        ctaBrowseServices.setAttribute('aria-expanded', 'false');
+      }
+
+      function updateStageButtons() {
+        stageBtns.forEach((btn) => {
+          const isSelected = btn.dataset.stage === state.selectedStage;
+          btn.setAttribute('aria-checked', String(isSelected));
+          btn.classList.toggle('bg-brand-blue-soft', isSelected);
+          btn.classList.toggle('border-2', isSelected);
+          btn.classList.toggle('border-brand-blue', isSelected);
+          btn.classList.toggle('bg-light-surface-container-low', !isSelected);
+          btn.classList.toggle('border', !isSelected);
+          btn.classList.toggle('border-transparent', !isSelected);
+          const icon = btn.querySelector('.stage-icon');
+          if (icon) {
+            icon.classList.toggle('text-light-tertiary', isSelected);
+            icon.classList.toggle('text-brand-blue', !isSelected);
+          }
+        });
+      }
+
+      function updateConcernCta() {
+        const count = state.selectedConcerns.length;
+        if (count === 0) {
+          seeServicesCta.disabled = true;
+          seeServicesLabel.textContent = 'Select at least 1 concern';
+        } else {
+          seeServicesCta.disabled = false;
+          seeServicesLabel.textContent = 'See matching services (' + count + ')';
+        }
+        concernLimitLabel.textContent = count >= 3 ? 'Maximum 3 selected' : 'Choose up to 3';
+      }
+
+      function renderConcerns() {
+        if (!state.selectedStage) {
+          concernSelectionBox.hidden = true;
+          return;
+        }
+        concernSelectionBox.hidden = false;
+        const concerns = STAGE_CONCERNS[state.selectedStage] || [];
+        const q = state.concernSearch.trim().toLowerCase();
+        const filtered = concerns.filter((c) => !q || c.toLowerCase().includes(q));
+
+        concernGrid.innerHTML = '';
+        concernEmpty.hidden = filtered.length > 0;
+
+        filtered.forEach((concern) => {
+          const isSelected = state.selectedConcerns.includes(concern);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.className = isSelected
+            ? 'concern-btn min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-brand-navy text-light-on-primary border border-brand-navy inline-flex items-center gap-gutter-xs transition-colors duration-state-change'
+            : 'concern-btn min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-light-background text-brand-navy border border-light-outline-variant hover:border-brand-blue inline-flex items-center gap-gutter-xs transition-colors duration-state-change';
+
+          if (isSelected) {
+            const icon = document.createElement('span');
+            icon.className = 'material-symbols-outlined text-label-lg';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = 'check';
+            btn.appendChild(icon);
+          }
+          const span = document.createElement('span');
+          span.className = 'font-label text-label-lg';
+          span.textContent = concern;
+          btn.appendChild(span);
+
+          btn.addEventListener('click', () => {
+            const idx = state.selectedConcerns.indexOf(concern);
+            if (idx > -1) {
+              state.selectedConcerns.splice(idx, 1);
+            } else {
+              if (state.selectedConcerns.length >= 3) return;
+              state.selectedConcerns.push(concern);
+            }
+            renderConcerns();
+          });
+
+          concernGrid.appendChild(btn);
+        });
+
+        updateConcernCta();
+      }
+
+      function renderServiceList() {
+        const q = state.serviceSearch.trim().toLowerCase();
+        const filtered = SERVICES.filter((s) => {
+          if (!q) return true;
+          return (s.name + ' ' + s.shortDesc + ' ' + s.category + ' ' + s.concerns.join(' ')).toLowerCase().includes(q);
+        });
+
+        serviceListEl.innerHTML = '';
+        serviceEmpty.hidden = filtered.length > 0;
+
+        filtered.forEach((service) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left min-h-[64px] py-gutter-md flex items-center justify-between gap-gutter-md hover:opacity-80 transition-opacity';
+
+          const textWrap = document.createElement('div');
+          textWrap.className = 'flex flex-col gap-gutter-xs';
+
+          const title = document.createElement('span');
+          title.className = 'font-title text-title-md text-brand-navy';
+          title.textContent = service.name;
+
+          const desc = document.createElement('span');
+          desc.className = 'font-body text-body-md text-light-on-surface-variant';
+          desc.textContent = service.shortDesc;
+
+          textWrap.appendChild(title);
+          textWrap.appendChild(desc);
+
+          const arrow = document.createElement('span');
+          arrow.className = 'material-symbols-outlined text-title-md text-brand-blue shrink-0';
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = 'arrow_forward';
+
+          btn.appendChild(textWrap);
+          btn.appendChild(arrow);
+
+          btn.addEventListener('click', () => openServiceDetail(service.id, 'discovery'));
+          serviceListEl.appendChild(btn);
+        });
+      }
+
+      function renderRecommendations() {
+        recsStageLabel.textContent = state.selectedStage || 'Selected stage';
+        recsConcernsLabel.textContent = state.selectedConcerns.join(' · ');
+
+        const matched = SERVICES.map((service) => {
+          const matchingConcerns = service.concerns.filter((c) => state.selectedConcerns.includes(c));
+          return { service, matchingConcerns };
+        }).filter((entry) => entry.matchingConcerns.length > 0);
+
+        const displayList = matched.length > 0 ? matched : SERVICES.slice(0, 3).map((s) => ({ service: s, matchingConcerns: state.selectedConcerns.slice(0, 1) }));
+
+        recsListEl.innerHTML = '';
+        displayList.forEach(({ service, matchingConcerns }) => {
+          const card = document.createElement('article');
+          card.className = 'p-gutter-md rounded-lg bg-light-background border border-light-outline-variant flex flex-col gap-gutter-md';
+
+          card.innerHTML = `
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-brand-navy">${service.name}</h3>
+                <span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">${service.icon}</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">${service.detailDesc}</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Matches: ${matchingConcerns.join(', ')}</span>
+              <button type="button" class="view-rec-service min-h-[44px] px-gutter-md rounded bg-brand-navy text-light-on-primary inline-flex items-center justify-center hover:bg-brand-blue transition-colors duration-state-change">
+                <span class="font-label text-label-lg">View service</span>
+              </button>
+            </div>
+          `;
+
+          card.querySelector('.view-rec-service').addEventListener('click', () => {
+            openServiceDetail(service.id, 'recommendations');
+          });
+          recsListEl.appendChild(card);
+        });
+      }
+
+      function openServiceDetail(serviceId, fromView) {
+        const service = SERVICES.find((s) => s.id === serviceId);
+        if (!service) return;
+
+        state.previousView = fromView || 'discovery';
+        state.activeServiceId = serviceId;
+        state.isOpen = true;
+        discoverySection.hidden = false;
+        ctaFindCare.setAttribute('aria-expanded', 'true');
+        ctaBrowseServices.setAttribute('aria-expanded', 'true');
+
+        detailCategory.textContent = service.category;
+        detailTitle.textContent = service.name;
+        detailSummary.textContent = service.detailDesc;
+        detailHighlights.innerHTML = '';
+        service.highlights.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-gutter-xs';
+          li.innerHTML = `<span class="material-symbols-outlined text-title-md text-brand-blue shrink-0" aria-hidden="true">check_circle</span><span>${item}</span>`;
+          detailHighlights.appendChild(li);
+        });
+
+        detailBookingConfirm.hidden = true;
+        backFromDetailLabel.textContent = state.previousView === 'recommendations' ? 'Back to recommendations' : 'Back to services';
+        setView('detail');
+        discoverySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // =====================================================================
+      // 5. EVENT WIRING
+      // =====================================================================
+      ctaFindCare.addEventListener('click', () => openDiscovery('concern'));
+      ctaBrowseServices.addEventListener('click', () => openDiscovery('service'));
+      collapseBtns.forEach((btn) => {
+        if (btn) btn.addEventListener('click', closeDiscovery);
+      });
+
+      tabConcern.addEventListener('click', () => setTab('concern'));
+      tabService.addEventListener('click', () => setTab('service'));
+
+      stageBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stage = btn.dataset.stage;
+          if (state.selectedStage !== stage) {
+            state.selectedStage = stage;
+            state.selectedConcerns = [];
+            state.concernSearch = '';
+            concernSearchInput.value = '';
+          }
+          updateStageButtons();
+          renderConcerns();
+          concernSelectionBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      concernSearchInput.addEventListener('input', () => {
+        state.concernSearch = concernSearchInput.value;
+        renderConcerns();
+      });
+
+      clearConcernSearchBtn.addEventListener('click', () => {
+        state.concernSearch = '';
+        concernSearchInput.value = '';
+        renderConcerns();
+      });
+
+      seeServicesCta.addEventListener('click', () => {
+        if (state.selectedConcerns.length === 0) return;
+        renderRecommendations();
+        setView('recommendations');
+        discoverySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      backToConcernsBtn.addEventListener('click', () => {
+        setView('discovery');
+        setTab('concern');
+      });
+
+      editConcernsBtn.addEventListener('click', () => {
+        setView('discovery');
+        setTab('concern');
+        concernSelectionBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      backFromDetailBtn.addEventListener('click', () => {
+        if (state.previousView === 'recommendations') {
+          setView('recommendations');
+        } else {
+          setView('discovery');
+          setTab('service');
+        }
+      });
+
+      detailBookCta.addEventListener('click', () => {
+        detailBookingConfirm.hidden = false;
+      });
+
+      serviceSearchInput.addEventListener('input', () => {
+        state.serviceSearch = serviceSearchInput.value;
+        renderServiceList();
+      });
+
+      clearServiceSearchBtn.addEventListener('click', () => {
+        state.serviceSearch = '';
+        serviceSearchInput.value = '';
+        renderServiceList();
+      });
+
+      // Lower Homepage Compact Category Accordion (Single-Open) -> Guided Discovery
+      const categoryItems = document.querySelectorAll('.category-accordion-item');
+      categoryItems.forEach((item) => {
+        const trigger = item.querySelector('.category-trigger');
+        const panel = item.querySelector('.category-panel');
+        const chevron = item.querySelector('.category-chevron');
+        if (!trigger || !panel) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = !panel.hidden;
+          categoryItems.forEach((other) => {
+            const otherTrigger = other.querySelector('.category-trigger');
+            const otherPanel = other.querySelector('.category-panel');
+            const otherChevron = other.querySelector('.category-chevron');
+            if (otherPanel) otherPanel.hidden = true;
+            if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            if (otherChevron) otherChevron.classList.remove('rotate-180');
+          });
+          if (!isOpen) {
+            panel.hidden = false;
+            trigger.setAttribute('aria-expanded', 'true');
+            if (chevron) chevron.classList.add('rotate-180');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-cat-stage][data-cat-concern]').forEach((row) => {
+        row.addEventListener('click', () => {
+          const stage = row.dataset.catStage;
+          const concern = row.dataset.catConcern;
+          state.selectedStage = stage;
+          state.selectedConcerns = concern ? [concern] : [];
+          updateStageButtons();
+          renderConcerns();
+          openDiscovery('concern', concernSelectionBox);
+        });
+      });
+
+      // Global Search Dropdown
+      globalSearch.addEventListener('input', () => {
+        const q = globalSearch.value.trim().toLowerCase();
+        if (!q) {
+          globalSearchResults.hidden = true;
+          return;
+        }
+        const matchedServices = SERVICES.filter((s) => (s.name + ' ' + s.shortDesc).toLowerCase().includes(q));
+        globalSearchResults.innerHTML = '';
+
+        if (matchedServices.length === 0) {
+          globalSearchResults.innerHTML = `<div class="p-gutter-md text-body-md text-light-on-surface-variant">No matching services found.</div>`;
+        } else {
+          matchedServices.slice(0, 5).forEach((s) => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'w-full text-left px-gutter-md py-gutter-sm min-h-[48px] hover:bg-light-surface-container-low flex items-center justify-between gap-gutter-sm';
+            item.innerHTML = `<div><div class="font-title text-title-md text-brand-navy">${s.name}</div><div class="font-body text-body-md text-light-on-surface-variant">${s.category}</div></div><span class="material-symbols-outlined text-title-md text-brand-blue" aria-hidden="true">arrow_forward</span>`;
+            item.addEventListener('click', () => {
+              globalSearchResults.hidden = true;
+              globalSearch.value = '';
+              openServiceDetail(s.id, 'discovery');
+            });
+            globalSearchResults.appendChild(item);
+          });
+        }
+        globalSearchResults.hidden = false;
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!globalSearch.contains(e.target) && !globalSearchResults.contains(e.target)) {
+          globalSearchResults.hidden = true;
+        }
+      });
+
+      // Mobile Navigation Drawer
+      btnMenu.addEventListener('click', () => {
+        const open = mobileNavDrawer.hidden;
+        mobileNavDrawer.hidden = !open;
+        btnMenu.setAttribute('aria-expanded', String(open));
+      });
+      closeMenu.addEventListener('click', () => {
+        mobileNavDrawer.hidden = true;
+        btnMenu.setAttribute('aria-expanded', 'false');
+      });
+      mobileNavDrawer.querySelectorAll('[data-nav-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mobileNavDrawer.hidden = true;
+          btnMenu.setAttribute('aria-expanded', 'false');
+          const action = btn.dataset.navAction;
+          if (action === 'concern') openDiscovery('concern');
+          else if (action === 'service') openDiscovery('service');
+          else if (action === 'advisor') advisorBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+      document.getElementById('nav-concerns-link').addEventListener('click', () => {
+        mobileNavDrawer.hidden = true;
+        btnMenu.setAttribute('aria-expanded', 'false');
+      });
+
+      // Sign-in Modal
+      btnSignin.addEventListener('click', () => {
+        signinModal.hidden = false;
+        signinFeedback.hidden = true;
+      });
+      closeSignin.addEventListener('click', () => { signinModal.hidden = true; });
+      signinModal.addEventListener('click', (e) => { if (e.target === signinModal) signinModal.hidden = true; });
+      signinSubmit.addEventListener('click', () => { signinFeedback.hidden = false; });
+
+      // Advisor Support
+      advisorBtn.addEventListener('click', () => {
+        advisorFeedback.hidden = !advisorFeedback.hidden;
+      });
+
+      // Initial render of service list
+      renderServiceList();
+    })();
+  </script>
+
+
+</body></html>
